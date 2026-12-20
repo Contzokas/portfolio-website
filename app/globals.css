@@ -1,56 +1,56 @@
 @import "tailwindcss";
 
+/* dark: follows the .dark class set by the theme script/toggle, not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Terminal / retro-futurist theme. Dark (phosphor) is the default; light is "printout paper". */
 @theme inline {
-  --font-sans: var(--font-space-grotesk);
-  --font-mono: var(--font-space-mono);
-  --color-lime: #AAFF00;
-  --color-coral: #FF6B6B;
-  --color-teal: #4ECDC4;
-  --color-yellow: #FFE66D;
-  --color-surface-light: #FAFAF9;
-  --color-surface-dark: #18181B;
-  --color-ink-light: #1C1917;
-  --color-ink-dark: #FAFAF9;
-  --color-muted-light: #78716C;
-  --color-muted-dark: #A8A29E;
-  --color-border-light: #1C1917;
-  --color-border-dark: #3F3F46;
+  --font-sans: var(--font-jetbrains);
+  --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-vt323);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-amber: var(--amber);
+  --color-danger: var(--danger);
 }
 
-/* Light mode (default) */
 :root {
-  --bg: var(--color-surface-light);
-  --fg: var(--color-ink-light);
-  --muted: var(--color-muted-light);
-  --border: var(--color-border-light);
-  --shadow: #1C1917;
-  --card-bg: #FFFFFF;
-  --card-hover-bg: #FFFFFF;
-  --nav-bg: #FAFAF9;
-  --dot-color: rgba(28, 25, 23, 0.08);
+  --bg: #f1ede2;
+  --surface: #faf7ef;
+  --fg: #1a1f1b;
+  --muted: #5b675e;
+  --line: #c9c2b0;
+  --accent: #0b7a3e;
+  --accent-ink: #f1ede2;
+  --amber: #9a5a00;
+  --danger: #b4232a;
+  --glow: transparent;
+  --scan: rgba(0, 0, 0, 0.025);
 }
 
 .dark {
-  --bg: var(--color-surface-dark);
-  --fg: var(--color-ink-dark);
-  --muted: var(--color-muted-dark);
-  --border: var(--color-border-dark);
-  --shadow: #000000;
-  --card-bg: #27272A;
-  --card-hover-bg: #27272A;
-  --nav-bg: #18181B;
-  --dot-color: rgba(250, 250, 249, 0.05);
-}
-
-* {
-  scroll-behavior: smooth;
+  --bg: #0a0e0b;
+  --surface: #0f1511;
+  --fg: #d5e4d8;
+  --muted: #7d8f82;
+  --line: #233029;
+  --accent: #3dff8a;
+  --accent-ink: #04130a;
+  --amber: #ffb547;
+  --danger: #ff5f56;
+  --glow: rgba(61, 255, 138, 0.35);
+  --scan: rgba(0, 0, 0, 0.22);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Prevent accidental horizontal scroll on mobile from any wide content */
 html,
 body {
   overflow-x: clip;
@@ -58,109 +58,163 @@ body {
 
 body {
   color: var(--fg);
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
-  background-size: 24px 24px;
-  transition: background-color 0.2s, color 0.2s;
+  background:
+    radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
+    var(--bg);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
 }
 
-/* Neo-brutalist utility classes */
-.neo-border {
-  border: 3px solid var(--border);
+/* CRT scanlines over everything; purely decorative */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, var(--scan) 2px 3px);
 }
 
-.neo-shadow {
-  box-shadow: 4px 4px 0 var(--shadow);
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
-.neo-shadow-lg {
-  box-shadow: 6px 6px 0 var(--shadow);
+:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
 }
 
-.neo-hover {
-  transition: transform 0.15s, box-shadow 0.15s;
+.font-display {
+  font-family: var(--font-vt323), ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
 }
 
-.neo-hover:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow);
+.glow {
+  text-shadow: 0 0 18px var(--glow);
 }
 
-.neo-card {
-  background: var(--card-bg);
-  border: 3px solid var(--border);
-  box-shadow: 4px 4px 0 var(--shadow);
-  border-radius: 8px;
-  transition: transform 0.15s, box-shadow 0.15s;
+/* Terminal window chrome */
+.term {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
 }
 
-.neo-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow);
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
 }
 
-.neo-btn {
-  border: 3px solid var(--border);
-  border-radius: 8px;
+.term-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.prompt::before {
+  content: "$ ";
+  color: var(--accent);
+}
+
+/* Command-style buttons */
+.cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--fg);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  transition: border-color 150ms, color 150ms, background-color 150ms, transform 150ms;
+}
+
+.cmd-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.cmd-btn:active {
+  transform: translateY(0);
+}
+
+.cmd-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
-  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.neo-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow);
+.cmd-btn-primary:hover {
+  color: var(--accent-ink);
+  box-shadow: 0 0 24px var(--glow);
 }
 
-/* Animations */
+/* Interactive panels (project cards, contact rows, award entries) */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transition: border-color 150ms, transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms;
+}
+
+a.panel:hover,
+button.panel:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -18px var(--glow);
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.4em;
+  height: 0.62em;
+  margin-left: 0.1em;
+  background: var(--accent);
+  vertical-align: -0.05em;
+  animation: blink 1.1s steps(1) infinite;
+  box-shadow: 0 0 14px var(--glow);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes boot {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.boot {
+  animation: boot 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
 .animate-fade-in {
-  animation: fade-in 0.5s ease-out forwards;
+  animation: fade-in 200ms ease-out both;
 }
 
-.animate-pop-in {
-  animation: pop-in 0.4s ease-out forwards;
-  opacity: 0;
-}
-
-.animate-pop-in.delay-100 {
-  animation-delay: 0.1s;
-}
-
-.animate-pop-in.delay-200 {
-  animation-delay: 0.2s;
-}
-
-.animate-pop-in.delay-300 {
-  animation-delay: 0.3s;
-}
-
-/* Line clamp utility */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor { animation: none; }
+  .boot, .animate-fade-in { animation: none; }
+  .cmd-btn, .panel { transition: none; }
 }

@@ -1,24 +1,24 @@
-import { Space_Grotesk, Space_Mono } from "next/font/google";
+import { JetBrains_Mono, VT323 } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin", "greek"],
+  weight: ["400", "500", "700"],
 });
 
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
+const vt323 = VT323({
+  variable: "--font-vt323",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400",
 });
 
 const siteUrl = "https://www.contzokas.xyz";
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
-    { media: "(prefers-color-scheme: dark)", color: "#18181B" },
+    { media: "(prefers-color-scheme: light)", color: "#f1ede2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0e0b" },
   ],
 };
 
@@ -156,8 +156,8 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                var stored = localStorage.getItem('theme');
-                if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                // Terminal theme is dark-first: light only when the visitor chose it.
+                if (localStorage.getItem('theme') !== 'light') {
                   document.documentElement.classList.add('dark');
                 }
               })();
@@ -169,7 +169,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className={`${spaceGrotesk.variable} ${spaceMono.variable} antialiased`}>
+      <body className={`${jetbrains.variable} ${vt323.variable} antialiased`}>
         {children}
       </body>
     </html>

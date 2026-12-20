@@ -3,90 +3,52 @@
 import { useState } from 'react';
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import PageHeader from "../components/PageHeader";
+
+const cvFiles = {
+  en: { href: '/cv-english.pdf', download: 'Constantinos_Tzokas_CV_EN.pdf', label: 'English' },
+  el: { href: '/cv-greek.pdf', download: 'Constantinos_Tzokas_CV_EL.pdf', label: 'Greek' },
+};
 
 export default function CVPage() {
-  const [language, setLanguage] = useState('english');
-
-  const cvFiles = {
-    english: '/cv-english.pdf',
-    greek: '/cv-greek.pdf'
-  };
-
-  const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = cvFiles[language];
-    link.download = language === 'english' ? 'Constantinos_Tzokas_CV_EN.pdf' : 'Constantinos_Tzokas_CV_EL.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  const [language, setLanguage] = useState('en');
+  const cv = cvFiles[language];
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <>
       <Navigation />
-
-      <section className="pt-32 pb-20 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-8">
-            <h1 className="text-5xl md:text-7xl font-bold mb-4" style={{ color: 'var(--fg)' }}>
-              Curriculum Vitae
-            </h1>
-            <p className="font-mono text-lg" style={{ color: 'var(--muted)' }}>
-              View and download my resume
-            </p>
-          </div>
-
-          {/* Controls */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 p-4 neo-card">
-            <div className="flex gap-2">
-              <button
-                onClick={() => setLanguage('english')}
-                className={`px-6 py-2 font-mono text-sm uppercase tracking-wide transition-colors ${
-                  language === 'english'
-                    ? 'bg-lime text-zinc-900 border-[3px] border-[var(--border)]'
-                    : 'bg-transparent border-[3px] border-transparent'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                onClick={() => setLanguage('greek')}
-                className={`px-6 py-2 font-mono text-sm uppercase tracking-wide transition-colors ${
-                  language === 'greek'
-                    ? 'bg-lime text-zinc-900 border-[3px] border-[var(--border)]'
-                    : 'bg-transparent border-[3px] border-transparent'
-                }`}
-              >
-                EL
-              </button>
+      <main className="max-w-5xl mx-auto px-5 pt-32">
+        <PageHeader command={`open cv.pdf --lang=${language}`} title="CV" comment="view and download my resume">
+          <div className="flex items-center gap-3">
+            <div role="group" aria-label="CV language" className="flex border border-line rounded">
+              {Object.keys(cvFiles).map((key) => (
+                <button
+                  key={key}
+                  onClick={() => setLanguage(key)}
+                  aria-pressed={language === key}
+                  className={`px-4 py-2 text-xs transition-colors ${
+                    language === key ? 'bg-accent text-accent-ink font-bold' : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  --{key}
+                </button>
+              ))}
             </div>
-
-            <button
-              onClick={handleDownload}
-              className="neo-btn flex items-center gap-2 px-6 py-3 bg-[var(--fg)] text-lime font-mono text-sm uppercase"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download
-            </button>
+            <a href={cv.href} download={cv.download} className="cmd-btn cmd-btn-primary">download ↓</a>
           </div>
+        </PageHeader>
 
-          {/* PDF Viewer */}
-          <div className="neo-card overflow-hidden">
-            <div className="aspect-[8.5/11] w-full">
-              <iframe
-                src={cvFiles[language]}
-                className="w-full h-full"
-                title={`CV - ${language === 'english' ? 'English' : 'Greek'}`}
-                style={{ border: 'none' }}
-              />
-            </div>
+        <div className="term overflow-hidden">
+          <div className="term-bar">
+            <span className="term-dot" /><span className="term-dot" /><span className="term-dot" />
+            <span className="ml-auto">{cv.href.slice(1)}</span>
+          </div>
+          <div className="aspect-[8.5/11] w-full bg-white">
+            <iframe src={cv.href} className="w-full h-full border-0" title={`CV (${cv.label})`} />
           </div>
         </div>
-      </section>
-
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
