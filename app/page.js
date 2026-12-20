@@ -1,11 +1,9 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import profilePhoto from "./photos/IMG_1561.jpg";
+import { getProfile } from "./lib/github";
 
 const languageIcons = {
   Python: <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>,
@@ -37,186 +35,166 @@ const languageIcons = {
 };
 
 const skills = [
-  { name: "Python", sub: "Backend", color: "bg-blue-100 dark:bg-blue-900/30" },
-  { name: "JavaScript", sub: "Full Stack", color: "bg-yellow-100 dark:bg-yellow-900/30" },
-  { name: "Java", sub: "OOP", color: "bg-coral/15 dark:bg-coral/10" },
-  { name: "C", sub: "Systems", color: "bg-purple-100 dark:bg-purple-900/30" },
-  { name: "PHP", sub: "Server", color: "bg-indigo-100 dark:bg-indigo-900/30" },
-  { name: "React", sub: "UI", color: "bg-sky-100 dark:bg-sky-900/30" },
-  { name: "Next.js", sub: "Framework", color: "bg-zinc-200 dark:bg-zinc-700/30" },
-  { name: "HTML5", sub: "Markup", color: "bg-orange-100 dark:bg-orange-900/30" },
-  { name: "CSS3", sub: "Styling", color: "bg-teal/15 dark:bg-teal/10" },
-  { name: "Tailwind", sub: "CSS", color: "bg-teal/15 dark:bg-teal/10" },
-  { name: "WordPress", sub: "CMS", color: "bg-blue-100 dark:bg-blue-900/30" },
-  { name: "Git", sub: "VCS", color: "bg-orange-100 dark:bg-orange-900/30" },
-  { name: "Node.js", sub: "Runtime", color: "bg-green-100 dark:bg-green-900/30" },
-  { name: "TypeScript", sub: "Typed JS", color: "bg-blue-100 dark:bg-blue-900/30" },
-  { name: "Docker", sub: "Containers", color: "bg-sky-100 dark:bg-sky-900/30" },
-  { name: "FastAPI", sub: "APIs", color: "bg-teal/15 dark:bg-teal/10" },
-  { name: "PostgreSQL", sub: "Database", color: "bg-indigo-100 dark:bg-indigo-900/30" },
-  { name: "Supabase", sub: "Backend", color: "bg-emerald-100 dark:bg-emerald-900/30" },
-  { name: "Streamlit", sub: "Data Apps", color: "bg-red-100 dark:bg-red-900/30" },
-  { name: "Vite", sub: "Build Tool", color: "bg-purple-100 dark:bg-purple-900/30" },
-  { name: "Ollama", sub: "Local AI", color: "bg-zinc-200 dark:bg-zinc-700/30" },
-  { name: "Jupyter", sub: "Notebooks", color: "bg-orange-100 dark:bg-orange-900/30" },
-  { name: "Leaflet", sub: "Maps", color: "bg-green-100 dark:bg-green-900/30" },
-  { name: "Windows", sub: "Desktop", color: "bg-sky-100 dark:bg-sky-900/30" },
-  { name: "Ubuntu", sub: "Server", color: "bg-orange-100 dark:bg-orange-900/30" },
-  { name: "Arch Linux", sub: "Advanced", color: "bg-blue-100 dark:bg-blue-900/30" },
+  { name: "Python", sub: "backend" },
+  { name: "JavaScript", sub: "full stack" },
+  { name: "TypeScript", sub: "typed js" },
+  { name: "Java", sub: "oop" },
+  { name: "C", sub: "systems" },
+  { name: "PHP", sub: "server" },
+  { name: "React", sub: "ui" },
+  { name: "Next.js", sub: "framework" },
+  { name: "Node.js", sub: "runtime" },
+  { name: "HTML5", sub: "markup" },
+  { name: "CSS3", sub: "styling" },
+  { name: "Tailwind", sub: "css" },
+  { name: "FastAPI", sub: "apis" },
+  { name: "PostgreSQL", sub: "database" },
+  { name: "Supabase", sub: "backend" },
+  { name: "Docker", sub: "containers" },
+  { name: "Git", sub: "vcs" },
+  { name: "Vite", sub: "build tool" },
+  { name: "Streamlit", sub: "data apps" },
+  { name: "Jupyter", sub: "notebooks" },
+  { name: "Ollama", sub: "local ai" },
+  { name: "Leaflet", sub: "maps" },
+  { name: "WordPress", sub: "cms" },
+  { name: "Arch Linux", sub: "daily driver" },
+  { name: "Ubuntu", sub: "server" },
+  { name: "Windows", sub: "desktop" },
 ];
 
-export default function Home() {
-  const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
+function ProfileJson({ profile }) {
+  if (!profile) {
+    return <p className="text-muted">{'// github api unavailable, try again later'}</p>;
+  }
+  const rows = [
+    ["login", `"Contzokas"`],
+    ["public_repos", profile.public_repos],
+    ["followers", profile.followers],
+    ["following", profile.following],
+    ["location", `"Greece"`],
+  ];
+  return (
+    <>
+      <span className="text-muted">{'{'}</span>
+      {rows.map(([key, value], i) => (
+        <span key={key} className="block pl-4">
+          <span className="text-accent">&quot;{key}&quot;</span>
+          <span className="text-muted">: </span>
+          <span className={typeof value === 'number' ? 'text-amber' : 'text-fg'}>{value}</span>
+          {i < rows.length - 1 && <span className="text-muted">,</span>}
+        </span>
+      ))}
+      <span className="text-muted">{'}'}</span>
+    </>
+  );
+}
 
-  useEffect(() => {
-    const headers = { 'Accept': 'application/vnd.github.v3+json' };
-    if (process.env.NEXT_PUBLIC_GITHUB_TOKEN) {
-      headers['Authorization'] = `Bearer ${process.env.NEXT_PUBLIC_GITHUB_TOKEN}`;
-    }
-    fetch('https://api.github.com/users/Contzokas', { headers })
-      .then(res => res.json())
-      .then(data => { setProfile(data); setLoading(false); })
-      .catch(() => setLoading(false));
-  }, []);
+function WindowBar({ title }) {
+  return (
+    <div className="term-bar">
+      <span className="term-dot" /><span className="term-dot" /><span className="term-dot" />
+      <span className="ml-auto truncate">{title}</span>
+    </div>
+  );
+}
+
+export default async function Home() {
+  const profile = await getProfile();
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <>
       <Navigation />
+      <main className="max-w-6xl mx-auto px-5 pt-28">
+        <section aria-labelledby="hero-heading" className="pb-20">
+          <p className="prompt text-sm text-muted mb-6 boot">whoami</p>
+          <h1
+            id="hero-heading"
+            className="font-display glow uppercase text-fg text-[15vw] md:text-[9.5rem] lg:text-[11rem] boot"
+          >
+            Constantinos<br />
+            <span className="text-accent">Tzokas</span>
+            <span className="cursor" aria-hidden="true" />
+          </h1>
 
-      {/* Hero — lime accent block behind */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 py-20 pt-32 overflow-hidden">
-        {/* Decorative shapes */}
-        <div className="absolute top-20 right-0 w-72 h-72 md:w-96 md:h-96 bg-lime rotate-12 -translate-y-1/3 opacity-80 hidden md:block" />
-        <div className="absolute bottom-20 left-0 w-48 h-48 md:w-72 md:h-72 bg-coral rotate-6 translate-y-1/3 opacity-60 hidden md:block" />
-        <div className="absolute top-1/3 left-10 w-6 h-6 bg-lime" />
-        <div className="absolute bottom-1/2 right-20 w-4 h-4 bg-coral" />
+          <div className="mt-10 grid md:grid-cols-12 gap-10 items-start">
+            <div className="md:col-span-7 boot" style={{ animationDelay: '120ms' }}>
+              <p className="text-lg md:text-xl leading-relaxed max-w-xl">
+                Software developer from Greece. I build backends, web apps and robots,
+                and I like shipping things that actually work.
+              </p>
+              <p className="mt-4 text-sm text-muted">
+                <span className="text-accent">#</span> python · javascript · java · c &nbsp;/&nbsp; 1st place RoboRAVE Greece 2025
+              </p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link href="/projects" className="cmd-btn cmd-btn-primary">./projects →</Link>
+                <Link href="/cv" className="cmd-btn">cat cv.pdf</Link>
+                <a href="https://github.com/Contzokas" target="_blank" rel="noopener noreferrer" className="cmd-btn">
+                  github ↗
+                </a>
+              </div>
+            </div>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="mb-8 inline-block animate-pop-in">
-            <div className="w-36 h-36 mx-auto rounded-lg border-[3px] border-lime neo-shadow overflow-hidden">
+            <figure className="md:col-span-5 min-w-0 md:-mt-48 term overflow-hidden md:rotate-[1.5deg] boot" style={{ animationDelay: '220ms' }}>
+              <WindowBar title="~/portrait.jpg" />
               <Image
                 src={profilePhoto}
                 alt="Constantinos Tzokas"
-                width={160}
-                height={160}
-                className="w-full h-full object-cover"
+                sizes="(min-width: 768px) 420px, 100vw"
+                className="w-full aspect-[4/3] object-cover grayscale contrast-125"
                 priority
               />
+              <figcaption className="px-4 py-2 text-xs text-muted border-t border-line">
+                <span className="text-accent">●</span> online · Greece (EET)
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="about-heading" className="grid md:grid-cols-12 gap-10 py-20 border-t border-line">
+          <div className="md:col-span-6 min-w-0">
+            <p className="prompt text-sm text-muted mb-4">cat about.md</p>
+            <h2 id="about-heading" className="font-display text-6xl md:text-8xl uppercase mb-6">About</h2>
+            <p className="text-base leading-relaxed text-muted max-w-lg">
+              I work across the stack with Python, JavaScript, Java and more, and I enjoy
+              tackling hard problems end to end: from a FastAPI service to a React front end
+              to a robot finding its way out of a maze.
+            </p>
+            <Link href="/cv" className="cmd-btn mt-8">download cv ↓</Link>
+          </div>
+          <div className="md:col-span-6 min-w-0 md:pt-16">
+            <div className="term">
+              <WindowBar title="gh api users/Contzokas" />
+              <pre className="p-5 text-sm leading-7 overflow-x-auto"><ProfileJson profile={profile} /></pre>
             </div>
           </div>
+        </section>
 
-          <h1 className="text-4xl sm:text-5xl md:text-8xl font-bold mb-4 animate-pop-in delay-100" style={{ color: 'var(--fg)' }}>
-            Constantinos Tzokas
-          </h1>
-
-          <p className="font-mono text-lg md:text-xl mb-12 animate-pop-in delay-200" style={{ color: 'var(--muted)' }}>
-            Software Developer &middot; Problem Solver &middot; Greece
-          </p>
-
-          <div className="flex gap-4 justify-center items-center flex-wrap animate-pop-in delay-300">
-            <a
-              href="https://github.com/Contzokas"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neo-btn px-8 py-4 bg-lime text-zinc-900 font-mono text-sm uppercase"
-            >
-              <span className="flex items-center gap-2">
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-                GitHub
-              </span>
-            </a>
-
-            <Link
-              href="/projects"
-              className="neo-btn px-8 py-4 bg-transparent font-mono text-sm uppercase"
-              style={{ color: 'var(--fg)' }}
-            >
-              Projects
-            </Link>
+        <section aria-labelledby="skills-heading" className="py-20 border-t border-line">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="prompt text-sm text-muted mb-4">ls -l ~/stack</p>
+              <h2 id="skills-heading" className="font-display text-6xl md:text-8xl uppercase">Skills &amp; tools</h2>
+            </div>
+            <p className="text-xs text-muted">total {skills.length}</p>
           </div>
-        </div>
-      </section>
-
-      {/* About — coral accent strip */}
-      <section className="py-20 px-6 relative">
-        <div className="absolute top-0 left-0 w-full h-2 bg-coral" />
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-12 items-start">
-            <div className="md:col-span-3">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: 'var(--fg)' }}>
-                About
-              </h2>
-              <p className="text-lg leading-relaxed mb-6" style={{ color: 'var(--muted)' }}>
-                Software developer based in Greece. I build things with Python, JavaScript, Java, and more.
-                I enjoy tackling complex problems and shipping projects that work.
-              </p>
-              <a
-                href="/cv"
-                className="neo-btn inline-flex items-center gap-2 px-6 py-3 bg-coral text-white font-mono text-sm uppercase"
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
+            {skills.map(({ name, sub }) => (
+              <li
+                key={name}
+                className="group flex items-center gap-4 px-4 py-3 border-r border-b border-line transition-colors hover:bg-accent/5"
               >
-                Download CV
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-col gap-4 md:gap-6">
-              {!loading && [
-                { value: profile?.public_repos || 0, label: "Repos", accent: "bg-lime" },
-                { value: profile?.followers || 0, label: "Followers", accent: "bg-coral/20" },
-                { value: profile?.following || 0, label: "Following", accent: "bg-teal/20" },
-              ].map(({ value, label, accent }, i) => (
-                <div
-                  key={label}
-                  className={`neo-card p-5 text-center min-w-0 ${i === 2 ? 'col-span-2 sm:col-span-1' : ''}`}
-                >
-                  <div className={`text-4xl font-bold font-mono inline-block px-4 py-1 ${accent} rounded`}>
-                    {value}
-                  </div>
-                  <div className="font-mono text-xs uppercase tracking-wider mt-2" style={{ color: 'var(--muted)' }}>{label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Skills — lime bg block */}
-      <section className="py-20 px-6 bg-lime relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-64 h-64 bg-[var(--bg)] rounded-tl-[100px]" />
-        <div className="max-w-5xl mx-auto relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-10 text-zinc-900">
-            // Skills & Tools
-          </h2>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {skills.map((skill, i) => (
-              <div
-                key={skill.name}
-                className="border-[3px] border-zinc-900 bg-white p-4 transition-transform hover:translate-x-1 cursor-default animate-pop-in"
-                style={{
-                  boxShadow: '3px 3px 0 #18181B',
-                  animationDelay: `${i * 30}ms`,
-                  animationFillMode: 'both',
-                }}
-              >
-                <div className={`w-10 h-10 ${skill.color} rounded flex items-center justify-center mb-3 border-[2px] border-zinc-900`}>
-                  <span className="text-zinc-700">
-                    {languageIcons[skill.name] || <span className="text-lg font-bold text-zinc-900">{skill.name.charAt(0)}</span>}
-                  </span>
-                </div>
-                <h3 className="font-bold text-sm text-zinc-900">{skill.name}</h3>
-                <p className="font-mono text-[10px] text-zinc-500">{skill.sub}</p>
-              </div>
+                <span className="text-muted transition-colors group-hover:text-accent [&_svg]:w-5 [&_svg]:h-5" aria-hidden="true">
+                  {languageIcons[name]}
+                </span>
+                <span>{name.toLowerCase()}</span>
+                <span className="ml-auto text-xs text-muted">{sub}</span>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
+          </ul>
+        </section>
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
